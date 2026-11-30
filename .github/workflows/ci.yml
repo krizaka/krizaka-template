@@ -43,10 +43,10 @@ jobs:
   sonar:
     name: SonarCloud
     needs: generator
-    if: ${{ github.event_name != 'merge_group' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # A pull request is decorated by Sonar but never blocked by it here (rules review 2026-11-05); main is.
+    # Reports on merge_group too, so "ci / SonarCloud" can be the required check. A pull request is decorated by Sonar but never blocked by it here (rules review 2026-11-05); main and the queue are.
     continue-on-error: ${{ github.event_name == 'pull_request' }}
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
