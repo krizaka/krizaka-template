@@ -15,8 +15,8 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@krizaka/config": "^0.17.0",
-    "prettier": "^3.9.10"
+    "@krizaka/config": "^0.29.3",
+    "prettier": "^3.10.1"
   },
   "packageManager": "pnpm@10.34.6",
   "engines": {
