@@ -26,7 +26,8 @@
   "author": "Krizaka",
   "pnpm": {
     "overrides": {
-      "minimatch@>=7.0.0 <11.0.1": ">=11.0.1"
+      "minimatch@>=7.0.0 <11.0.8": ">=11.0.8",
+      "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
     }
   }
 }
