@@ -9,3 +9,4 @@ overrides:
   "ws@>=8.0.0 <8.23.0": "^8.23.0" # GHSA-37g9-w4hg-h9qr (high)
   "terser@>=5.0.0 <5.51.3": "^5.51.3" # GHSA-6jpm-p5cq-9q44 (medium)
   "node-forge@<1.4.4": "^1.4.4" # GHSA-w73w-hhm4-q25p (low)
+  "plist@<5.0.1": ">=5.0.1" # GHSA plist 5.0.1 floor (high), #7669; pulled by simple-plist via expo
