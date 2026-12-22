@@ -8,11 +8,12 @@
     "krizaka-template": "bin/krizaka-template.mjs"
   },
   "scripts": {
-    "test": "node --test bin/krizaka-template.test.mjs scripts/changed-targets.test.mjs",
+    "test": "node --test bin/krizaka-template.test.mjs scripts/changed-targets.test.mjs scripts/check-krizaka-ranges.test.mjs",
     "coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-include=bin/*.mjs --test-coverage-include=scripts/*.mjs --test-coverage-exclude=**/*.test.mjs --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info bin/krizaka-template.test.mjs scripts/changed-targets.test.mjs",
-    "check": "pnpm run format:check && pnpm test",
+    "check": "pnpm run format:check && pnpm test && pnpm run check:ranges",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:ranges": "node scripts/check-krizaka-ranges.mjs"
   },
   "devDependencies": {
     "@krizaka/config": "^0.17.0",

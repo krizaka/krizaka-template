@@ -138,3 +138,13 @@ test("cli refuses a missing argument, an unknown command and an unknown target w
     assert.notEqual(result.stderr, "");
   }
 });
+
+test("the template bumps @krizaka packages", () => {
+  const root = join(dirname(CLI), "..");
+  const workflow = readFileSync(join(root, ".github/workflows/bump-krizaka.yml"), "utf8");
+  assert.match(workflow, /uses: krizaka\/\.github\/\.github\/workflows\/bump-krizaka\.yml@[0-9a-f]{40}/);
+  assert.match(workflow, /bump:\n(?:.*\n)*?\s+permissions:\n\s+contents: read/);
+  assert.match(workflow, /^permissions: \{\}$/m);
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  assert.match(pkg.scripts.check, /check:ranges/);
+});
