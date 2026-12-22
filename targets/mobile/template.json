@@ -3,7 +3,8 @@
   "binaryExtensions": [".png", ".ico", ".webp", ".jpg", ".ttf", ".otf", ".icns"],
   "check": [
     ["pnpm", "install", "--frozen-lockfile"],
-    ["pnpm", "run", "check"]
+    ["pnpm", "run", "check"],
+    ["node", "-e", "if (require('./app.json').expo.owner) process.exit(1)"]
   ],
   "next": ["pnpm install", "pnpm start"]
 }
