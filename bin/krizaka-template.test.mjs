@@ -166,3 +166,14 @@ test("a target on pnpm 12 or later keeps its pnpm settings out of package.json, 
     );
   }
 });
+
+test("the root test script runs every test file of bin and scripts", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const scripts = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts;
+  for (const dir of ["bin", "scripts"]) {
+    const hasTests = readdirSync(join(root, dir)).some((name) => name.endsWith(".test.mjs"));
+    if (!hasTests) continue;
+    assert.ok(scripts.test.includes(`${dir}/*.test.mjs`), `test does not run ${dir}/*.test.mjs`);
+    assert.ok(scripts.coverage.includes(`${dir}/*.test.mjs`), `coverage does not run ${dir}/*.test.mjs`);
+  }
+});
