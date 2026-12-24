@@ -12,3 +12,4 @@ overrides:
   "plist@<5.0.1": ">=5.0.1" # GHSA plist 5.0.1 floor (high), #7669; pulled by simple-plist via expo
   "css-what@<8.1.0": "^8.1.0" # GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4 (medium); only reached through react-native-svg/css, which nothing imports
   "domutils@<4.1.0": "^4.1.0" # GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf (high), GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp (medium); same path as css-what
+  "parse5@>=7.0.0 <8.1.1": "^8.1.1" # GHSA-wp8c-jm64-5g84 (high, low-surrogate DoS; first patched 8.1.1); reached through jest-expo > jest-environment-jsdom > jsdom@20

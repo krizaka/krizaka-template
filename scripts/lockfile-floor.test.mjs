@@ -50,6 +50,8 @@ test("every css-what copy is at or above 8.1.0", () => assertFloor("css-what", [
 
 test("every domutils copy is at or above 4.1.0", () => assertFloor("domutils", [4, 1, 0]));
 
+test("every parse5 copy is at or above 8.1.1", () => assertFloor("parse5", [8, 1, 1]));
+
 test("the mobile lockfile overrides match pnpm-workspace.yaml", () => {
   const fromLock = overridesOf(readFileSync(lockUrl, "utf8"), "overrides:");
   const fromWorkspace = overridesOf(readFileSync(workspaceUrl, "utf8"), "overrides:");
