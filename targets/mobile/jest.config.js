@@ -33,6 +33,11 @@ const esmMap = Object.fromEntries(
 module.exports = {
   projects: [
     {
+      displayName: "config",
+      testEnvironment: "node",
+      testMatch: ["<rootDir>/src/*.test.ts"],
+    },
+    {
       displayName: "screens",
       preset: "jest-expo/ios",
       modulePaths: ["<rootDir>/node_modules"],

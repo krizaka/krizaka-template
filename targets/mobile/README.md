@@ -9,7 +9,7 @@ so a fix there reaches every product without touching this repository.
 ## First steps after generation
 
 1. `pnpm install && pnpm check` (lint, typecheck, tests).
-2. Update `app.json`: set `extra.eas.projectId` after creating the project on expo.dev; replace `owner` with your Expo account.
+2. Update `app.json`: set `extra.eas.projectId` after creating the project on expo.dev; the Expo owner is not in `app.json`: set `EXPO_OWNER` to the org account (CI and EAS builds; leave it unset locally).
 3. Protect `main` like the org's other repos (PR + required check `Lint · Typecheck · Tests`, squash only).
 4. Brand: add product tokens to `@krizaka/tokens` and wire them in `src/ui/Themed.tsx`.
 
