@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -136,5 +136,19 @@ test("cli refuses a missing argument, an unknown command and an unknown target w
     const result = cli(...args);
     assert.equal(result.status, 2, args.join(" "));
     assert.notEqual(result.stderr, "");
+  }
+});
+
+test("pnpm test and coverage run every test file of bin/ and scripts/", () => {
+  const root = join(dirname(CLI), "..");
+  const { scripts } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  for (const dir of ["bin", "scripts"]) {
+    const files = readdirSync(join(root, dir)).filter((name) => name.endsWith(".test.mjs"));
+    for (const script of [scripts.test, scripts.coverage]) {
+      const missed = files.filter(
+        (file) => !script.includes(`${dir}/${file}`) && !script.includes(`${dir}/*.test.mjs`),
+      );
+      assert.deepEqual(missed, [], `${dir}/: not run by « ${script.slice(0, 40)}… »`);
+    }
   }
 });
