@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import loadAppConfig from "../app.config.js";
+
+type AppConfig = (ctx: { config: Record<string, unknown> }) => { owner?: string };
+
 const root = path.resolve(__dirname, "..");
-const appConfig = require(path.join(root, "app.config.js")) as (ctx: { config: Record<string, unknown> }) => {
-  owner?: string;
-};
+const appConfig: AppConfig = loadAppConfig;
 const appJson = JSON.parse(fs.readFileSync(path.join(root, "app.json"), "utf8")) as { expo: Record<string, unknown> };
 
 describe("app config owner", () => {
