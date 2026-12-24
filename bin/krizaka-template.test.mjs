@@ -152,3 +152,17 @@ test("pnpm test and coverage run every test file of bin/ and scripts/", () => {
     }
   }
 });
+
+test("a target on pnpm 12 or later keeps its pnpm settings out of package.json, where that pnpm ignores them", () => {
+  const root = join(dirname(CLI), "..");
+  for (const target of targets(root)) {
+    const manifest = JSON.parse(readFileSync(join(root, "targets", target, "package.json"), "utf8"));
+    const major = Number((manifest.packageManager ?? "").split("@")[1]?.split(".")[0] ?? 0);
+    if (major < 12) continue;
+    assert.equal(
+      manifest.pnpm,
+      undefined,
+      `targets/${target}: pnpm@${major} ignores the pnpm field; use pnpm-workspace.yaml`,
+    );
+  }
+});
